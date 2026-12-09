@@ -102,6 +102,112 @@ div[data-testid="stMetric"] [data-testid="stMetricValue"] * {
     color: #64748b;
     font-size: 13px;
 }
+
+/* =========================================
+   IMPROVED TEXT VISIBILITY
+========================================= */
+
+/* Main page text */
+.stApp,
+.stApp p,
+.stApp li,
+.stApp span,
+.stApp label,
+.stMarkdown {
+    color: #172B4D !important;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Main headings */
+h1 {
+    color: #102A43 !important;
+    font-size: 36px !important;
+    font-weight: 800 !important;
+}
+
+h2 {
+    color: #163A63 !important;
+    font-size: 28px !important;
+    font-weight: 750 !important;
+}
+
+h3 {
+    color: #1D4E89 !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+}
+
+/* Sidebar text */
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] label {
+    color: #172B4D !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+/* Input labels */
+.stTextInput label,
+.stNumberInput label,
+.stSelectbox label,
+.stRadio label,
+.stCheckbox label {
+    color: #102A43 !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+}
+
+/* Input text */
+.stTextInput input,
+.stNumberInput input,
+.stSelectbox div,
+.stTextArea textarea {
+    color: #102A43 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+}
+
+/* Buttons */
+.stButton button {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+}
+
+/* Metric labels and values */
+[data-testid="stMetricLabel"] {
+    color: #DCEBFA !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #FFFFFF !important;
+    font-size: 32px !important;
+    font-weight: 800 !important;
+}
+
+/* Tables */
+[data-testid="stDataFrame"] {
+    color: #102A43 !important;
+    font-size: 14px !important;
+}
+
+/* Captions and helper text */
+.stCaption,
+[data-testid="stCaptionContainer"] {
+    color: #52667A !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+/* Placeholder text */
+input::placeholder,
+textarea::placeholder {
+    color: #718096 !important;
+    opacity: 1 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
