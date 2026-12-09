@@ -5,9 +5,7 @@ import math
 from datetime import datetime
 
 # ==========================================================
-# SURVEYMATE
-# Engineering Measurement and Unit Conversion System
-# BES 212 - Computer Fundamentals and Programming
+# SURVEY MATE - DARK ENGINEERING INTERFACE
 # ==========================================================
 
 st.set_page_config(
@@ -18,7 +16,7 @@ st.set_page_config(
 )
 
 # ==========================================================
-# PROFESSIONAL DESIGN SYSTEM
+# COLOR SYSTEM AND GLOBAL CSS
 # ==========================================================
 
 st.markdown("""
@@ -26,83 +24,102 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --navy: #10243A;
-    --navy-light: #193B59;
-    --teal: #087F8C;
-    --teal-light: #E6F5F5;
-    --background: #F3F6FA;
-    --surface: #FFFFFF;
-    --text: #172B43;
-    --muted: #53677D;
-    --border: #D9E2EC;
+    --background: #0B1424;
+    --surface: #142238;
+    --surface2: #1B2D45;
+    --sidebar: #08111F;
+    --border: #2D425C;
+    --text: #F1F5F9;
+    --muted: #B6C5D6;
+    --accent: #35C5D0;
+    --accent-dark: #087F8C;
+    --success: #4ADE80;
 }
 
-/* Main application */
+/* GLOBAL BACKGROUND */
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background: var(--background) !important;
+    color: var(--text) !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
 html, body, [class*="css"] {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', sans-serif !important;
 }
 
-.stApp {
-    background: var(--background);
+.block-container {
+    max-width: 1450px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* FORCE READABLE DEFAULT TEXT */
+.stApp p,
+.stApp span,
+.stApp label,
+.stApp li,
+.stApp small,
+.stApp .stMarkdown,
+.stApp [data-testid="stCaptionContainer"] p {
     color: var(--text);
 }
 
-/* Main content */
-.block-container {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-    max-width: 1450px;
+/* HEADINGS */
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+.stApp h5 {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
 }
 
-/* Sidebar */
+/* SIDEBAR */
 section[data-testid="stSidebar"] {
-    background: var(--navy);
+    background: var(--sidebar) !important;
+    border-right: 1px solid var(--border);
 }
 
 section[data-testid="stSidebar"] * {
-    color: #FFFFFF !important;
+    color: #F1F5F9 !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stRadio"] label {
-    background: transparent;
-    border-radius: 8px;
-    padding: 7px 9px;
+    border-radius: 9px;
+    padding: 8px 10px;
 }
 
 section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-    background: #244761;
-}
-
-/* Sidebar branding */
-.sidebar-brand {
-    padding: 12px 5px 18px 5px;
+    background: #1B304A !important;
 }
 
 .sidebar-brand h2 {
     color: #FFFFFF !important;
     font-size: 25px;
     font-weight: 800;
-    margin-bottom: 4px;
 }
 
 .sidebar-brand p {
-    color: #B8D0E0 !important;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    font-weight: 600;
+    color: #8EA9C4 !important;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
 }
 
-/* Hero header */
+/* HERO */
 .hero {
-    background: linear-gradient(120deg, #10243A, #1D526D);
+    background: linear-gradient(125deg, #142B45, #075B70);
+    border: 1px solid #28788A;
     border-radius: 18px;
-    padding: 30px 34px;
+    padding: 32px;
     margin-bottom: 28px;
-    box-shadow: 0 8px 24px rgba(16,36,58,0.12);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
 }
 
 .hero-kicker {
-    color: #8DD9D5;
+    color: #67E8F9 !important;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -111,91 +128,61 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
 
 .hero h1 {
     color: #FFFFFF !important;
-    font-size: 38px !important;
-    font-weight: 800 !important;
+    font-size: 40px !important;
     margin: 0 !important;
 }
 
 .hero p {
-    color: #E2EDF5 !important;
+    color: #D5E8F4 !important;
     font-size: 15px;
     margin-top: 8px;
 }
 
-/* Headings */
-h1, h2, h3, h4 {
-    color: var(--navy) !important;
-    font-weight: 750 !important;
-}
-
-h1 {
-    font-size: 32px !important;
-}
-
-h2 {
-    font-size: 25px !important;
-}
-
-h3 {
-    font-size: 20px !important;
-}
-
-/* Regular text */
-.stApp p,
-.stApp li,
-.stApp label,
-.stMarkdown,
-.stMarkdown p {
-    color: var(--text);
-}
-
+/* DESCRIPTION */
 .section-description {
-    color: var(--muted) !important;
+    color: #B6C5D6 !important;
     font-size: 14px;
-    margin-top: -8px;
     margin-bottom: 22px;
 }
 
-/* Cards */
+/* CARDS */
 .info-card {
-    background: #FFFFFF;
-    border: 1px solid var(--border);
+    background: #142238;
+    border: 1px solid #304762;
     border-radius: 14px;
-    padding: 20px;
-    box-shadow: 0 3px 12px rgba(16,36,58,0.045);
-    min-height: 135px;
+    padding: 21px;
+    min-height: 145px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.16);
 }
 
 .info-card h3 {
-    color: var(--navy) !important;
+    color: #FFFFFF !important;
     font-size: 17px !important;
-    margin-bottom: 8px;
 }
 
 .info-card p {
-    color: var(--muted) !important;
+    color: #C1CFDD !important;
     font-size: 13px;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 .card-icon {
-    font-size: 25px;
-    margin-bottom: 10px;
+    font-size: 26px;
+    margin-bottom: 12px;
 }
 
-/* Metric cards */
+/* METRICS */
 div[data-testid="stMetric"] {
-    background: #FFFFFF !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 14px !important;
+    background: #142238 !important;
+    border: 1px solid #304762 !important;
+    border-radius: 13px !important;
     padding: 20px !important;
-    box-shadow: 0 3px 12px rgba(16,36,58,0.05);
 }
 
 [data-testid="stMetricLabel"],
 [data-testid="stMetricLabel"] *,
 [data-testid="stMetricLabel"] p {
-    color: #53677D !important;
+    color: #B9CADB !important;
     opacity: 1 !important;
     font-size: 13px !important;
     font-weight: 700 !important;
@@ -203,139 +190,223 @@ div[data-testid="stMetric"] {
 
 [data-testid="stMetricValue"],
 [data-testid="stMetricValue"] * {
-    color: #10243A !important;
+    color: #FFFFFF !important;
     opacity: 1 !important;
-    font-size: 29px !important;
+    font-size: 30px !important;
     font-weight: 800 !important;
 }
 
-/* Inputs */
+[data-testid="stMetricDelta"],
+[data-testid="stMetricDelta"] * {
+    color: #67E8A5 !important;
+}
+
+/* INPUT LABELS */
 .stTextInput label,
 .stNumberInput label,
 .stSelectbox label,
 .stTextArea label,
 .stRadio label,
 .stCheckbox label,
-.stMultiSelect label {
-    color: #172B43 !important;
+.stMultiSelect label,
+.stFileUploader label,
+.stSlider label {
+    color: #E7F0F8 !important;
     font-size: 14px !important;
     font-weight: 700 !important;
 }
 
+/* INPUT FIELDS */
 .stTextInput input,
 .stNumberInput input,
 .stTextArea textarea {
-    background: #FFFFFF !important;
-    color: #172B43 !important;
-    border: 1px solid #B8C7D6 !important;
-    border-radius: 8px !important;
+    background: #0E1A2B !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 1px solid #48627D !important;
+    border-radius: 9px !important;
+}
+
+.stTextInput input::placeholder,
+.stTextArea textarea::placeholder {
+    color: #A7B8CA !important;
+    -webkit-text-fill-color: #A7B8CA !important;
 }
 
 [data-baseweb="select"] > div {
-    background: #FFFFFF !important;
-    color: #172B43 !important;
-    border-color: #B8C7D6 !important;
+    background: #0E1A2B !important;
+    border-color: #48627D !important;
 }
 
-[data-baseweb="select"] * {
-    color: #172B43 !important;
+[data-baseweb="select"] *,
+[data-baseweb="select"] input {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
 }
 
-/* Buttons */
+[data-baseweb="popover"],
+[data-baseweb="menu"],
+[role="listbox"],
+[role="option"] {
+    background: #142238 !important;
+    color: #FFFFFF !important;
+}
+
+[role="option"]:hover {
+    background: #24516A !important;
+}
+
+/* BUTTONS */
 .stButton button,
 .stDownloadButton button {
     background: #087F8C !important;
     color: #FFFFFF !important;
-    border: 1px solid #087F8C !important;
+    border: 1px solid #35C5D0 !important;
     border-radius: 9px !important;
-    font-weight: 700 !important;
-    min-height: 42px;
-    transition: 0.2s ease;
+    font-weight: 800 !important;
+    min-height: 43px;
 }
 
 .stButton button:hover,
 .stDownloadButton button:hover {
-    background: #06636D !important;
-    border-color: #06636D !important;
+    background: #0B9EAA !important;
     color: #FFFFFF !important;
+    border-color: #67E8F9 !important;
 }
 
-/* Tables */
-[data-testid="stDataFrame"] {
-    background: #FFFFFF;
-    border: 1px solid var(--border);
+/* TABLES */
+[data-testid="stDataFrame"],
+[data-testid="stDataEditor"] {
+    background: #142238 !important;
+    border: 1px solid #304762 !important;
     border-radius: 10px;
 }
 
-/* Results */
-.result-panel {
-    background: #E7F5F4;
-    border: 1px solid #A9DAD6;
-    border-left: 5px solid #087F8C;
-    border-radius: 12px;
-    padding: 20px 24px;
-    margin: 16px 0;
+/* FORMULA PANEL */
+.formula-panel {
+    background: #142238;
+    border: 1px solid #38536E;
+    border-left: 5px solid #35C5D0;
+    border-radius: 10px;
+    padding: 17px 20px;
+    margin: 12px 0;
 }
 
-.result-panel .result-title {
-    color: #285A5B !important;
+.formula-panel strong {
+    color: #67E8F9 !important;
+}
+
+.formula-panel span {
+    color: #FFFFFF !important;
+}
+
+/* RESULT PANEL */
+.result-panel {
+    background: #10313B;
+    border: 1px solid #237D88;
+    border-left: 5px solid #35C5D0;
+    border-radius: 12px;
+    padding: 21px 24px;
+    margin: 17px 0;
+}
+
+.result-title {
+    color: #8CEAF0 !important;
     font-size: 12px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
 }
 
-.result-panel .result-value {
-    color: #104B52 !important;
+.result-value {
+    color: #FFFFFF !important;
     font-size: 30px;
     font-weight: 800;
-    margin-top: 7px;
+    margin-top: 8px;
     overflow-wrap: anywhere;
 }
 
-.result-panel .result-detail {
-    color: #315F65 !important;
+.result-detail {
+    color: #C4E5E9 !important;
     font-size: 13px;
     margin-top: 5px;
 }
 
-/* Formula panel */
-.formula-panel {
-    background: #FFFFFF;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px 20px;
-    margin: 10px 0;
-}
-
-.formula-panel strong {
-    color: #10243A;
-}
-
-/* Dividers */
+/* DIVIDERS */
 hr {
-    border-color: #D9E2EC !important;
+    border-color: #30445C !important;
 }
 
-/* Captions */
-[data-testid="stCaptionContainer"] p,
-.stCaption {
-    color: #53677D !important;
+/* CAPTIONS */
+[data-testid="stCaptionContainer"] p {
+    color: #AFC1D4 !important;
 }
 
-/* Footer */
+/* ALERTS */
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span {
+    color: #FFFFFF !important;
+}
+
+/* FILE UPLOADER */
+[data-testid="stFileUploader"] section {
+    background: #142238 !important;
+    border: 1px dashed #54718D !important;
+}
+
+[data-testid="stFileUploader"] button {
+    background: #087F8C !important;
+    color: #FFFFFF !important;
+}
+
+/* RADIO AND CHECKBOX */
+.stRadio div[role="radiogroup"] label,
+.stCheckbox label {
+    color: #FFFFFF !important;
+}
+
+/* FOOTER */
 .footer {
     text-align: center;
-    color: #64788B;
+    color: #AFC1D4 !important;
     font-size: 12px;
-    padding: 25px 0 5px 0;
+    padding: 28px 0 5px;
 }
 
-/* Alerts */
-[data-testid="stAlert"] p {
-    color: #172B43 !important;
+.footer strong {
+    color: #67E8F9 !important;
 }
 
-/* Responsive */
+/* TABS */
+.stTabs [data-baseweb="tab-list"] {
+    background: #142238 !important;
+    border-radius: 9px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: #DCE8F2 !important;
+}
+
+.stTabs [aria-selected="true"] {
+    color: #67E8F9 !important;
+}
+
+/* EXPANDERS */
+[data-testid="stExpander"] {
+    background: #142238 !important;
+    border: 1px solid #304762 !important;
+    border-radius: 10px !important;
+}
+
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary p {
+    color: #FFFFFF !important;
+}
+
+/* RESPONSIVE */
 @media (max-width: 768px) {
     .hero {
         padding: 22px;
@@ -375,8 +446,6 @@ RECORD_COLUMNS = [
 # ==========================================================
 
 def add_record(category, calculation, inputs, result, unit):
-    """Save a calculation to the session history."""
-
     st.session_state.records.append({
         "Timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "Category": category,
@@ -391,10 +460,7 @@ def records_dataframe():
     if not st.session_state.records:
         return pd.DataFrame(columns=RECORD_COLUMNS)
 
-    return pd.DataFrame(
-        st.session_state.records,
-        columns=RECORD_COLUMNS
-    )
+    return pd.DataFrame(st.session_state.records, columns=RECORD_COLUMNS)
 
 
 def format_number(value, decimals=4):
@@ -402,16 +468,13 @@ def format_number(value, decimals=4):
 
 
 def display_result(title, value, unit, detail=""):
-    st.markdown(
-        f"""
-        <div class="result-panel">
-            <div class="result-title">{title.upper()}</div>
-            <div class="result-value">{value} {unit}</div>
-            <div class="result-detail">{detail}</div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+    st.markdown(f"""
+    <div class="result-panel">
+        <div class="result-title">{title.upper()}</div>
+        <div class="result-value">{value} {unit}</div>
+        <div class="result-detail">{detail}</div>
+    </div>
+    """, unsafe_allow_html=True)
 
 
 # ==========================================================
@@ -429,7 +492,6 @@ UNIT_FACTORS = {
         "Yard (yd)": 0.9144,
         "Mile (mi)": 1609.344
     },
-
     "Area": {
         "Square millimeter (mm²)": 0.000001,
         "Square centimeter (cm²)": 0.0001,
@@ -439,7 +501,6 @@ UNIT_FACTORS = {
         "Square inch (in²)": 0.00064516,
         "Square foot (ft²)": 0.09290304
     },
-
     "Volume": {
         "Milliliter (mL)": 0.000001,
         "Liter (L)": 0.001,
@@ -448,7 +509,6 @@ UNIT_FACTORS = {
         "Cubic foot (ft³)": 0.028316846592,
         "US gallon (gal)": 0.003785411784
     },
-
     "Mass": {
         "Gram (g)": 0.001,
         "Kilogram (kg)": 1,
@@ -456,13 +516,11 @@ UNIT_FACTORS = {
         "Pound (lb)": 0.45359237,
         "Ounce (oz)": 0.028349523125
     },
-
     "Force": {
         "Newton (N)": 1,
         "Kilonewton (kN)": 1000,
         "Pound-force (lbf)": 4.4482216153
     },
-
     "Pressure": {
         "Pascal (Pa)": 1,
         "Kilopascal (kPa)": 1000,
@@ -471,7 +529,6 @@ UNIT_FACTORS = {
         "Atmosphere (atm)": 101325,
         "psi": 6894.757293
     },
-
     "Energy": {
         "Joule (J)": 1,
         "Kilojoule (kJ)": 1000,
@@ -479,7 +536,6 @@ UNIT_FACTORS = {
         "Watt-hour (Wh)": 3600,
         "Kilowatt-hour (kWh)": 3600000
     },
-
     "Power": {
         "Watt (W)": 1,
         "Kilowatt (kW)": 1000,
@@ -490,27 +546,23 @@ UNIT_FACTORS = {
 
 
 def convert_temperature(value, source, target):
-
     if source == "Celsius (°C)":
         celsius = value
-
     elif source == "Fahrenheit (°F)":
         celsius = (value - 32) * 5 / 9
-
     else:
         celsius = value - 273.15
 
     if target == "Celsius (°C)":
         return celsius
-
-    if target == "Fahrenheit (°F)":
+    elif target == "Fahrenheit (°F)":
         return celsius * 9 / 5 + 32
-
-    return celsius + 273.15
+    else:
+        return celsius + 273.15
 
 
 # ==========================================================
-# SIDEBAR NAVIGATION
+# SIDEBAR
 # ==========================================================
 
 with st.sidebar:
@@ -524,7 +576,7 @@ with st.sidebar:
 
     st.divider()
 
-    st.caption("MAIN MENU")
+    st.caption("MAIN NAVIGATION")
 
     page = st.radio(
         "Navigation",
@@ -541,13 +593,14 @@ with st.sidebar:
 
     st.divider()
 
+    st.markdown("**ACADEMIC INFORMATION**")
     st.caption("BES 212")
     st.caption("Computer Fundamentals and Programming")
     st.caption("Engineering Mini-System")
 
 
 # ==========================================================
-# APPLICATION HEADER
+# HEADER
 # ==========================================================
 
 st.markdown("""
@@ -574,12 +627,11 @@ if page == "Dashboard":
 
     df = records_dataframe()
 
-    total_records = len(df)
+    total = len(df)
     categories = df["Category"].nunique() if not df.empty else 0
-
     today = datetime.now().strftime("%Y-%m-%d")
 
-    today_records = (
+    today_count = (
         len(df[df["Timestamp"].str.startswith(today)])
         if not df.empty else 0
     )
@@ -588,53 +640,31 @@ if page == "Dashboard":
 
     m1, m2, m3 = st.columns(3)
 
-    m1.metric(
-        "Total Calculations",
-        total_records,
-        help="Total calculations and conversions saved."
-    )
-
-    m2.metric(
-        "Categories Used",
-        categories,
-        help="Number of different calculation categories."
-    )
-
-    m3.metric(
-        "Today's Activity",
-        today_records,
-        help="Calculations saved today."
-    )
+    m1.metric("Total Calculations", total)
+    m2.metric("Categories Used", categories)
+    m3.metric("Today's Activity", today_count)
 
     st.divider()
 
     left, right = st.columns([1.5, 1])
 
     with left:
-
         st.markdown("### Recent Activity")
 
         if df.empty:
-            st.info(
-                "No activity recorded yet. Start by using the Engineering Calculator or Unit Converter."
-            )
-
+            st.info("No activity yet. Start using the engineering tools.")
         else:
-            recent = df.tail(8).iloc[::-1]
-
             st.dataframe(
-                recent,
+                df.tail(8).iloc[::-1],
                 use_container_width=True,
                 hide_index=True
             )
 
     with right:
-
         st.markdown("### Calculation Distribution")
 
         if df.empty:
-            st.info("Your chart will appear after your first saved calculation.")
-
+            st.info("The chart will appear after your first calculation.")
         else:
             chart = (
                 df.groupby("Category")
@@ -642,8 +672,7 @@ if page == "Dashboard":
                 .reset_index(name="Calculations")
                 .set_index("Category")
             )
-
-            st.bar_chart(chart)
+            st.bar_chart(chart, color="#35C5D0")
 
     st.divider()
 
@@ -665,7 +694,7 @@ if page == "Dashboard":
         <div class="info-card">
             <div class="card-icon">📏</div>
             <h3>Unit Converter</h3>
-            <p>Convert common engineering measurement units with configurable decimal precision.</p>
+            <p>Convert engineering measurement units with configurable decimal precision.</p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -674,7 +703,7 @@ if page == "Dashboard":
         <div class="info-card">
             <div class="card-icon">📚</div>
             <h3>Measurement Records</h3>
-            <p>Search, review, filter, and export your saved calculation history.</p>
+            <p>Search, review, filter, and export saved calculation history.</p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -693,7 +722,7 @@ elif page == "Engineering Calculator":
     )
 
     formula = st.selectbox(
-        "Select calculation",
+        "Select Calculation",
         [
             "Rectangle Area",
             "Triangle Area",
@@ -712,7 +741,7 @@ elif page == "Engineering Calculator":
     )
 
     decimals = st.selectbox(
-        "Result precision",
+        "Result Precision",
         [2, 3, 4, 5, 6, 8],
         index=2
     )
@@ -727,224 +756,165 @@ elif page == "Engineering Calculator":
     if formula == "Rectangle Area":
 
         c1, c2 = st.columns(2)
-
-        length = c1.number_input(
-            "Length (m)",
-            min_value=0.0,
-            value=1.0,
-            step=0.1
-        )
-
-        width = c2.number_input(
-            "Width (m)",
-            min_value=0.0,
-            value=1.0,
-            step=0.1
-        )
+        length = c1.number_input("Length (m)", min_value=0.0, value=1.0)
+        width = c2.number_input("Width (m)", min_value=0.0, value=1.0)
 
         formula_text = "A = length × width"
 
-        if st.button("Calculate Area", type="primary"):
+        if st.button("Calculate Area"):
             if length <= 0 or width <= 0:
-                st.error("Both dimensions must be greater than zero.")
+                st.error("Dimensions must be greater than zero.")
             else:
                 result = length * width
                 unit = "m²"
-                inputs = f"Length={length} m; Width={width} m"
+                inputs = f"Length={length}; Width={width}"
 
     elif formula == "Triangle Area":
 
         c1, c2 = st.columns(2)
-
-        base = c1.number_input(
-            "Base (m)",
-            min_value=0.0,
-            value=1.0,
-            step=0.1
-        )
-
-        height = c2.number_input(
-            "Height (m)",
-            min_value=0.0,
-            value=1.0,
-            step=0.1
-        )
+        base = c1.number_input("Base (m)", min_value=0.0, value=1.0)
+        height = c2.number_input("Height (m)", min_value=0.0, value=1.0)
 
         formula_text = "A = ½ × base × height"
 
-        if st.button("Calculate Area", type="primary"):
+        if st.button("Calculate Area"):
             if base <= 0 or height <= 0:
                 st.error("Base and height must be greater than zero.")
             else:
                 result = 0.5 * base * height
                 unit = "m²"
-                inputs = f"Base={base} m; Height={height} m"
+                inputs = f"Base={base}; Height={height}"
 
     elif formula == "Circle Area":
 
-        radius = st.number_input(
-            "Radius (m)",
-            min_value=0.0,
-            value=1.0,
-            step=0.1
-        )
-
+        radius = st.number_input("Radius (m)", min_value=0.0, value=1.0)
         formula_text = "A = πr²"
 
-        if st.button("Calculate Area", type="primary"):
+        if st.button("Calculate Area"):
             if radius <= 0:
                 st.error("Radius must be greater than zero.")
             else:
                 result = math.pi * radius ** 2
                 unit = "m²"
-                inputs = f"Radius={radius} m"
+                inputs = f"Radius={radius}"
 
     elif formula == "Rectangle Perimeter":
 
         c1, c2 = st.columns(2)
-
         length = c1.number_input("Length (m)", min_value=0.0, value=1.0)
         width = c2.number_input("Width (m)", min_value=0.0, value=1.0)
 
         formula_text = "P = 2(length + width)"
 
-        if st.button("Calculate Perimeter", type="primary"):
+        if st.button("Calculate Perimeter"):
             if length <= 0 or width <= 0:
-                st.error("Both dimensions must be greater than zero.")
+                st.error("Dimensions must be greater than zero.")
             else:
                 result = 2 * (length + width)
                 unit = "m"
-                inputs = f"Length={length} m; Width={width} m"
+                inputs = f"Length={length}; Width={width}"
 
     elif formula == "Circle Circumference":
 
         radius = st.number_input("Radius (m)", min_value=0.0, value=1.0)
-
         formula_text = "C = 2πr"
 
-        if st.button("Calculate Circumference", type="primary"):
+        if st.button("Calculate Circumference"):
             if radius <= 0:
                 st.error("Radius must be greater than zero.")
             else:
                 result = 2 * math.pi * radius
                 unit = "m"
-                inputs = f"Radius={radius} m"
+                inputs = f"Radius={radius}"
 
     elif formula == "Rectangular Prism Volume":
 
         c1, c2, c3 = st.columns(3)
-
         length = c1.number_input("Length (m)", min_value=0.0, value=1.0)
         width = c2.number_input("Width (m)", min_value=0.0, value=1.0)
         height = c3.number_input("Height (m)", min_value=0.0, value=1.0)
 
         formula_text = "V = length × width × height"
 
-        if st.button("Calculate Volume", type="primary"):
+        if st.button("Calculate Volume"):
             if min(length, width, height) <= 0:
                 st.error("All dimensions must be greater than zero.")
             else:
                 result = length * width * height
                 unit = "m³"
-                inputs = f"L={length} m; W={width} m; H={height} m"
+                inputs = f"L={length}; W={width}; H={height}"
 
     elif formula == "Cylinder Volume":
 
         c1, c2 = st.columns(2)
-
         radius = c1.number_input("Radius (m)", min_value=0.0, value=1.0)
         height = c2.number_input("Height (m)", min_value=0.0, value=1.0)
 
         formula_text = "V = πr²h"
 
-        if st.button("Calculate Volume", type="primary"):
+        if st.button("Calculate Volume"):
             if radius <= 0 or height <= 0:
                 st.error("Radius and height must be greater than zero.")
             else:
                 result = math.pi * radius ** 2 * height
                 unit = "m³"
-                inputs = f"Radius={radius} m; Height={height} m"
+                inputs = f"Radius={radius}; Height={height}"
 
     elif formula == "Sphere Volume":
 
         radius = st.number_input("Radius (m)", min_value=0.0, value=1.0)
-
         formula_text = "V = ⁴⁄₃πr³"
 
-        if st.button("Calculate Volume", type="primary"):
+        if st.button("Calculate Volume"):
             if radius <= 0:
                 st.error("Radius must be greater than zero.")
             else:
                 result = (4 / 3) * math.pi * radius ** 3
                 unit = "m³"
-                inputs = f"Radius={radius} m"
+                inputs = f"Radius={radius}"
 
     elif formula == "Stress":
 
         c1, c2 = st.columns(2)
-
         force = c1.number_input("Applied Force (N)", min_value=0.0, value=100.0)
-
-        area = c2.number_input(
-            "Cross-sectional Area (m²)",
-            min_value=0.0,
-            value=1.0,
-            format="%.6f"
-        )
+        area = c2.number_input("Cross-sectional Area (m²)", min_value=0.0, value=1.0, format="%.6f")
 
         formula_text = "σ = F / A"
 
-        if st.button("Calculate Stress", type="primary"):
+        if st.button("Calculate Stress"):
             if area <= 0:
                 st.error("Area must be greater than zero.")
             else:
                 result = force / area
                 unit = "Pa"
-                inputs = f"Force={force} N; Area={area} m²"
+                inputs = f"Force={force}; Area={area}"
 
     elif formula == "Strain":
 
         c1, c2 = st.columns(2)
-
         change = c1.number_input("Change in Length (m)", min_value=0.0, value=0.1)
-
         original = c2.number_input("Original Length (m)", min_value=0.0, value=1.0)
 
         formula_text = "ε = Change in length / Original length"
 
-        if st.button("Calculate Strain", type="primary"):
+        if st.button("Calculate Strain"):
             if original <= 0:
                 st.error("Original length must be greater than zero.")
             else:
                 result = change / original
                 unit = "dimensionless"
-                inputs = f"Change={change} m; Original={original} m"
+                inputs = f"Change={change}; Original={original}"
 
     elif formula == "Fluid Pressure":
 
         c1, c2 = st.columns(2)
-
-        density = c1.number_input(
-            "Fluid Density (kg/m³)",
-            min_value=0.0,
-            value=1000.0
-        )
-
-        depth = c2.number_input(
-            "Fluid Depth (m)",
-            min_value=0.0,
-            value=1.0
-        )
-
-        gravity = st.number_input(
-            "Gravitational Acceleration (m/s²)",
-            min_value=0.0,
-            value=9.81
-        )
+        density = c1.number_input("Fluid Density (kg/m³)", min_value=0.0, value=1000.0)
+        depth = c2.number_input("Fluid Depth (m)", min_value=0.0, value=1.0)
+        gravity = st.number_input("Gravitational Acceleration (m/s²)", min_value=0.0, value=9.81)
 
         formula_text = "P = ρgh"
 
-        if st.button("Calculate Pressure", type="primary"):
+        if st.button("Calculate Pressure"):
             if density <= 0 or gravity <= 0:
                 st.error("Density and gravity must be greater than zero.")
             else:
@@ -955,39 +925,33 @@ elif page == "Engineering Calculator":
     elif formula == "Ohm's Law - Voltage":
 
         c1, c2 = st.columns(2)
-
         current = c1.number_input("Current (A)", min_value=0.0, value=1.0)
         resistance = c2.number_input("Resistance (Ω)", min_value=0.0, value=10.0)
 
         formula_text = "V = I × R"
 
-        if st.button("Calculate Voltage", type="primary"):
+        if st.button("Calculate Voltage"):
             result = current * resistance
             unit = "V"
-            inputs = f"Current={current} A; Resistance={resistance} Ω"
+            inputs = f"Current={current}; Resistance={resistance}"
 
     elif formula == "Electrical Power":
 
         c1, c2 = st.columns(2)
-
         voltage = c1.number_input("Voltage (V)", min_value=0.0, value=12.0)
         current = c2.number_input("Current (A)", min_value=0.0, value=1.0)
 
         formula_text = "P = V × I"
 
-        if st.button("Calculate Power", type="primary"):
+        if st.button("Calculate Power"):
             result = voltage * current
             unit = "W"
-            inputs = f"Voltage={voltage} V; Current={current} A"
+            inputs = f"Voltage={voltage}; Current={current}"
 
     st.markdown("### Formula Reference")
 
     st.markdown(
-        f"""
-        <div class="formula-panel">
-            <strong>Formula:</strong> {formula_text}
-        </div>
-        """,
+        f'<div class="formula-panel"><strong>Formula:</strong> <span>{formula_text}</span></div>',
         unsafe_allow_html=True
     )
 
@@ -1002,13 +966,7 @@ elif page == "Engineering Calculator":
                 f"Calculation: {formula}"
             )
 
-            add_record(
-                "Engineering",
-                formula,
-                inputs,
-                result,
-                unit
-            )
+            add_record("Engineering", formula, inputs, result, unit)
 
             st.success("Calculation saved to Measurement Records.")
 
@@ -1025,7 +983,7 @@ elif page == "Unit Converter":
     st.title("Unit Converter")
 
     st.markdown(
-        '<p class="section-description">Convert measurements between commonly used engineering units.</p>',
+        '<p class="section-description">Convert common engineering measurements between different units.</p>',
         unsafe_allow_html=True
     )
 
@@ -1035,13 +993,7 @@ elif page == "Unit Converter":
     )
 
     if category == "Temperature":
-
-        units = [
-            "Celsius (°C)",
-            "Fahrenheit (°F)",
-            "Kelvin (K)"
-        ]
-
+        units = ["Celsius (°C)", "Fahrenheit (°F)", "Kelvin (K)"]
     else:
         units = list(UNIT_FACTORS[category].keys())
 
@@ -1049,18 +1001,8 @@ elif page == "Unit Converter":
 
     c1, c2, c3 = st.columns(3)
 
-    value = c1.number_input(
-        "Input Value",
-        value=1.0,
-        format="%.8f"
-    )
-
-    source = c2.selectbox(
-        "From Unit",
-        units,
-        key="source_unit"
-    )
-
+    value = c1.number_input("Input Value", value=1.0, format="%.8f")
+    source = c2.selectbox("From Unit", units, key="source_unit")
     target = c3.selectbox(
         "To Unit",
         units,
@@ -1068,48 +1010,30 @@ elif page == "Unit Converter":
         key="target_unit"
     )
 
-    decimals = st.selectbox(
-        "Decimal Precision",
-        [2, 3, 4, 6, 8],
-        index=2
-    )
+    decimals = st.selectbox("Decimal Precision", [2, 3, 4, 6, 8], index=2)
 
     st.divider()
 
-    if st.button("Convert Measurement", type="primary"):
+    if st.button("Convert Measurement"):
 
         if category == "Temperature":
-
-            converted = convert_temperature(
-                value,
-                source,
-                target
-            )
-
-            valid = not (
-                target == "Kelvin (K)" and converted < 0
-            )
-
+            converted = convert_temperature(value, source, target)
+            valid = not (target == "Kelvin (K)" and converted < 0)
         else:
-
             converted = (
                 value
                 * UNIT_FACTORS[category][source]
                 / UNIT_FACTORS[category][target]
             )
-
             valid = True
 
         if not valid:
-
             st.error("Temperature cannot be below absolute zero.")
 
         elif not math.isfinite(converted):
-
             st.error("The conversion result is not valid.")
 
         else:
-
             display_result(
                 "Conversion Result",
                 format_number(converted, decimals),
@@ -1137,28 +1061,22 @@ elif page == "Measurement Records":
     st.title("Measurement Records")
 
     st.markdown(
-        '<p class="section-description">Review, search, filter, and manage your saved calculations.</p>',
+        '<p class="section-description">Review, search, filter, and manage saved calculations.</p>',
         unsafe_allow_html=True
     )
 
     df = records_dataframe()
 
     if df.empty:
-
         st.info("No calculation records available yet.")
 
     else:
 
         c1, c2 = st.columns(2)
 
-        categories = ["All"] + sorted(
-            df["Category"].dropna().unique().tolist()
-        )
+        categories = ["All"] + sorted(df["Category"].dropna().unique().tolist())
 
-        selected_category = c1.selectbox(
-            "Filter by Category",
-            categories
-        )
+        selected_category = c1.selectbox("Filter by Category", categories)
 
         search = c2.text_input(
             "Search Records",
@@ -1168,27 +1086,14 @@ elif page == "Measurement Records":
         filtered = df.copy()
 
         if selected_category != "All":
-
-            filtered = filtered[
-                filtered["Category"] == selected_category
-            ]
+            filtered = filtered[filtered["Category"] == selected_category]
 
         if search.strip():
-
             mask = (
-                filtered["Calculation"].str.contains(
-                    search,
-                    case=False,
-                    na=False
-                )
+                filtered["Calculation"].str.contains(search, case=False, na=False)
                 |
-                filtered["Input Summary"].str.contains(
-                    search,
-                    case=False,
-                    na=False
-                )
+                filtered["Input Summary"].str.contains(search, case=False, na=False)
             )
-
             filtered = filtered[mask]
 
         st.divider()
@@ -1210,12 +1115,11 @@ elif page == "Measurement Records":
 
         st.markdown("### Record Management")
 
-        if st.button("Clear All Records"):
+        confirm_clear = st.checkbox("I confirm that I want to clear all records.")
 
+        if st.button("Clear All Records", disabled=not confirm_clear):
             st.session_state.records = []
-
             st.success("All records cleared.")
-
             st.rerun()
 
 
@@ -1228,7 +1132,7 @@ elif page == "Data Management":
     st.title("Data Management")
 
     st.markdown(
-        '<p class="section-description">Import and export SurveyMate calculation records using CSV files.</p>',
+        '<p class="section-description">Import and export SurveyMate measurement records.</p>',
         unsafe_allow_html=True
     )
 
@@ -1236,9 +1140,7 @@ elif page == "Data Management":
 
     st.markdown("### Export Records")
 
-    st.write(
-        "Download your saved calculation history for backup or documentation."
-    )
+    st.write("Download your saved calculation history as a CSV file.")
 
     st.download_button(
         "Export All Records (CSV)",
@@ -1260,7 +1162,6 @@ elif page == "Data Management":
     if uploaded is not None:
 
         try:
-
             imported = pd.read_csv(uploaded)
 
             missing = [
@@ -1269,21 +1170,12 @@ elif page == "Data Management":
             ]
 
             if missing:
-
-                st.error(
-                    "Missing required columns: "
-                    + ", ".join(missing)
-                )
+                st.error("Missing required columns: " + ", ".join(missing))
 
             else:
 
                 imported = imported[RECORD_COLUMNS].copy()
-
-                imported["Result"] = pd.to_numeric(
-                    imported["Result"],
-                    errors="coerce"
-                )
-
+                imported["Result"] = pd.to_numeric(imported["Result"], errors="coerce")
                 imported = imported.dropna(subset=["Result"])
 
                 st.markdown("### Import Preview")
@@ -1294,17 +1186,11 @@ elif page == "Data Management":
                     hide_index=True
                 )
 
-                st.caption(
-                    f"{len(imported)} valid records ready for import."
-                )
+                st.caption(f"{len(imported)} valid records ready for import.")
 
-                if st.button("Import Records", type="primary"):
-
-                    existing = st.session_state.records
-
+                if st.button("Import Records"):
                     for _, row in imported.iterrows():
-
-                        existing.append({
+                        st.session_state.records.append({
                             "Timestamp": str(row["Timestamp"]),
                             "Category": str(row["Category"]),
                             "Calculation": str(row["Calculation"]),
@@ -1313,14 +1199,10 @@ elif page == "Data Management":
                             "Unit": str(row["Unit"])
                         })
 
-                    st.success(
-                        f"Successfully imported {len(imported)} records."
-                    )
-
+                    st.success(f"Successfully imported {len(imported)} records.")
                     st.rerun()
 
         except Exception as exc:
-
             st.error(f"Unable to import CSV: {exc}")
 
     st.divider()
@@ -1329,7 +1211,7 @@ elif page == "Data Management":
 
     st.info(
         "SurveyMate currently uses Streamlit session state. "
-        "Records remain available during the active session. "
+        "Records are available during the active session. "
         "Export your records to CSV to retain a permanent backup."
     )
 
@@ -1349,19 +1231,16 @@ elif page == "About Team":
 
     st.markdown("### Project Overview")
 
-    st.write(
-        """
-        SurveyMate is an Engineering Measurement and Unit Conversion System
-        developed for BES 212 – Computer Fundamentals and Programming.
+    st.write("""
+    SurveyMate is an Engineering Measurement and Unit Conversion System
+    developed for BES 212 – Computer Fundamentals and Programming.
 
-        The system provides digital tools for performing selected engineering
-        calculations, converting measurement units, reviewing calculation
-        records, and managing measurement data.
+    It provides digital tools for selected engineering calculations,
+    measurement conversions, calculation history, and CSV data management.
 
-        Its purpose is to make common engineering computations more organized,
-        accessible, and convenient for students.
-        """
-    )
+    The system aims to make common engineering computations more organized,
+    accessible, and convenient for students.
+    """)
 
     st.divider()
 
@@ -1370,7 +1249,6 @@ elif page == "About Team":
     c1, c2 = st.columns(2)
 
     with c1:
-
         st.markdown("""
         <div class="info-card">
             <h3>System Name</h3>
@@ -1381,7 +1259,6 @@ elif page == "About Team":
         """, unsafe_allow_html=True)
 
     with c2:
-
         st.markdown("""
         <div class="info-card">
             <h3>Academic Course</h3>
@@ -1410,11 +1287,7 @@ elif page == "About Team":
         }
     ])
 
-    st.dataframe(
-        team,
-        use_container_width=True,
-        hide_index=True
-    )
+    st.dataframe(team, use_container_width=True, hide_index=True)
 
     st.divider()
 
@@ -1433,11 +1306,10 @@ elif page == "About Team":
 
     st.divider()
 
-    st.markdown("### Technologies")
-
+    st.markdown("### Technologies Used")
     st.write("Python • Streamlit • Pandas • HTML • CSS")
 
-    st.caption(
+    st.info(
         "SurveyMate is an academic engineering support tool. "
         "Verify formulas, assumptions, and results before applying them "
         "to actual engineering work."
