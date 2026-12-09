@@ -208,6 +208,102 @@ textarea::placeholder {
     color: #718096 !important;
     opacity: 1 !important;
 }
+
+/* =========================================
+   SURVEY MATE - TEXT VISIBILITY FIX
+========================================= */
+
+/* General text */
+.stApp {
+    color: #172B4D;
+}
+
+.stApp p,
+.stApp li,
+.stApp label,
+.stMarkdown,
+.stMarkdown p,
+.stMarkdown li {
+    color: #172B4D !important;
+}
+
+/* Headings */
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4 {
+    color: #102A43 !important;
+    font-weight: 800 !important;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] span {
+    color: #172B4D !important;
+}
+
+/* Input labels */
+.stTextInput label,
+.stNumberInput label,
+.stSelectbox label,
+.stTextArea label,
+.stRadio label,
+.stCheckbox label {
+    color: #102A43 !important;
+    font-weight: 700 !important;
+}
+
+/* Input fields */
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea,
+.stSelectbox input {
+    color: #172B4D !important;
+    background-color: #FFFFFF !important;
+}
+
+/* Dropdown text */
+.stSelectbox div[data-baseweb="select"] {
+    color: #172B4D !important;
+}
+
+/* Buttons */
+.stButton button {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+/* Metrics - dark text for light cards */
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] p {
+    color: #263E59 !important;
+    font-weight: 700 !important;
+}
+
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] div {
+    color: #102A43 !important;
+    font-weight: 800 !important;
+}
+
+/* Captions */
+[data-testid="stCaptionContainer"],
+.stCaption {
+    color: #52667A !important;
+}
+
+/* Tables */
+[data-testid="stDataFrame"] {
+    color: #172B4D !important;
+}
+
+/* Placeholder */
+input::placeholder,
+textarea::placeholder {
+    color: #718096 !important;
+    opacity: 1 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
