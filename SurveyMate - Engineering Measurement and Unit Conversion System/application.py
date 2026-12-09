@@ -93,4 +93,4 @@ def records_dataframe():
 def conversion_factor(category, unit):
     """Return factor to convert a unit into its category's base unit."""
     factors = {
-        "Length": {
+        "Length": {}
