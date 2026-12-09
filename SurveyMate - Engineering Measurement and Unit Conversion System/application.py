@@ -32,9 +32,32 @@ st.markdown("""
     .hero h1 { color: white; margin: 0; font-size: 2.1rem; }
     .hero p { color: #dceaf3; margin: .35rem 0 0 0; }
     .section-note { color: #607286; font-size: .92rem; }
+    /* High-contrast metric cards */
     div[data-testid="stMetric"] {
-        background: white; border: 1px solid #e6ebf1;
-        padding: 14px 16px; border-radius: 14px;
+        background: #ffffff !important;
+        border: 1px solid #d8e1eb !important;
+        padding: 16px 18px !important;
+        border-radius: 14px !important;
+        box-shadow: 0 2px 8px rgba(16, 36, 58, 0.06);
+    }
+    div[data-testid="stMetric"] [data-testid="stMetricLabel"],
+    div[data-testid="stMetric"] [data-testid="stMetricLabel"] *,
+    div[data-testid="stMetric"] label,
+    div[data-testid="stMetric"] p {
+        color: #334155 !important;
+        opacity: 1 !important;
+        font-weight: 600 !important;
+    }
+    div[data-testid="stMetric"] [data-testid="stMetricValue"],
+    div[data-testid="stMetric"] [data-testid="stMetricValue"] *,
+    div[data-testid="stMetric"] [data-testid="stMetricDelta"] {
+        color: #10243a !important;
+        opacity: 1 !important;
+        font-weight: 800 !important;
+    }
+    div[data-testid="stMetric"] [data-testid="stMetricValue"] {
+        font-size: 2.15rem !important;
+        line-height: 1.2 !important;
     }
     .result {
         background: #eaf5f1; border: 1px solid #cce7dc;
